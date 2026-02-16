@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: loanapp-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: loanapp
+      POSTGRES_USER: loanapp_user
+      POSTGRES_PASSWORD: loanapp_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d
+
+volumes:
+  postgres_data:
